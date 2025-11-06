@@ -1,0 +1,52 @@
+=== Matrix Multiplication Benchmark Suite ===
+
+=== Performance Comparison ===
+Size       Standard (ms)   Strassen (ms)      Speedup
+----------------------------------------------------
+Testing size 32...
+32                  0.36            0.39         0.92x
+Testing size 64...
+64                  0.46            0.30         1.55x
+Testing size 128...
+128                 1.98            3.62         0.55x
+Testing size 256...
+256                11.47            9.51         1.21x
+Testing size 512...
+512               289.89           63.85         4.54x
+Testing size 1024...
+1024             2446.57          423.34         5.78x
+
+=== Finding Optimal Threshold (test size: 512) ===
+Threshold       Time (ms)
+--------------------------
+16                  76.91
+32                  74.22
+64                  58.64
+128                 70.78
+256                 81.83
+
+Optimal threshold: 64 (58.64 ms)
+
+=== Performance with Optimal Threshold (64) ===
+Size       Standard (ms)   Strassen (ms)      Speedup
+----------------------------------------------------
+Testing size 32...
+32                  0.02            0.02         0.97x
+Testing size 64...
+64                  0.13            0.13         1.01x
+Testing size 128...
+128                 1.26            1.09         1.15x
+Testing size 256...
+256                10.33            8.08         1.28x
+Testing size 512...
+512               292.03           57.95         5.04x
+Testing size 1024...
+1024             2578.18          420.53         6.13x
+
+=== Analysis ===
+Observations:
+1. Strassen's algorithm has overhead from recursion and extra additions
+2. For small matrices, standard multiplication is typically faster
+3. For large matrices, Strassen's O(n^2.807) complexity advantage emerges
+4. The optimal threshold balances these trade-offs
+5. Recommended threshold: 64 (based on this hardware)

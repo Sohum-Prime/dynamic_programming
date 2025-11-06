@@ -1,0 +1,25 @@
+Alignment Score: -11302
+Alignment Length: 6387 bp
+
+Statistics:
+  Matches:    368 (5.76%)
+  Mismatches: 0 (0.00%)
+  Gaps:       6019 (94.24%)
+
+Longest Perfect Match:
+  Length: 6 bp
+  Position: 4854 to 4860
+  Sequence: TGGCCA
+
+Gap Distribution:
+  Gaps in Target: 0
+  Gaps in Test:   6019
+  Total Gaps:     6019
+
+Base Composition in Matched Regions:
+  A: 84 (22.8%)
+  T: 91 (24.7%)
+  G: 109 (29.6%)
+  C: 84 (22.8%)
+
+GC Content in Matched Regions: 52.45%

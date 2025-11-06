@@ -1,5 +1,8 @@
 package org.example
 
+import kotlin.compareTo
+import kotlin.text.format
+
 /**
  * Benchmark runner for comparing standard matrix multiplication vs Strassen's algorithm.
  *
@@ -105,7 +108,7 @@ fun findOptimalThreshold(testSize: Int = 512, thresholds: List<Int>): Pair<Int, 
 
         println("%-12d %12.2f".format(threshold, time))
 
-        if (time < bestTime) {
+        if (time.compareTo(bestTime) < 0) {
             bestTime = time
             bestThreshold = threshold
         }
